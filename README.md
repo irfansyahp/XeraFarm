@@ -1,17 +1,52 @@
-# xerafarm
+# XeraFarm
 
-A new Flutter project.
+Aplikasi manajemen peternakan ayam petelur berbasis Flutter untuk Android dan iOS. XeraFarm membantu mencatat populasi kandang, produksi telur harian, kesehatan ternak, stok gudang, penjualan, hutang piutang, karyawan, dan laporan dalam satu aplikasi.
 
-## Getting Started
+## Screenshot Tampilan Menu dan Fungsi
 
-This project is a starting point for a Flutter application.
+Data pada screenshot adalah data contoh untuk pratinjau tampilan.
 
-A few resources to get you started if this is your first Flutter project:
+| Beranda dan Menu Utama | Menu Operasional |
+| --- | --- |
+| <img src="docs/screenshots/beranda-menu-utama.svg" alt="Beranda XeraFarm dengan ringkasan populasi, produksi, HDP, penjualan, dan menu utama" width="260"> | <img src="docs/screenshots/menu-operasional.svg" alt="Menu Operasional XeraFarm: kandang, produksi harian, kesehatan, penjualan, jadwal, harga telur, dan hutang piutang" width="260"> |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Menu Gudang | Menu Laporan |
+| --- | --- |
+| <img src="docs/screenshots/menu-gudang.svg" alt="Menu Gudang XeraFarm" width="260"> | <img src="docs/screenshots/menu-laporan.svg" alt="Menu Laporan XeraFarm" width="260"> |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Fungsi Utama
+
+- **Beranda**: ringkasan populasi ayam, produksi terakhir, HDP, FCR, dan penjualan hari ini.
+- **Kandang**: data kandang dan populasi ternak.
+- **Produksi harian**: pencatatan telur, pakan, HDP, dan FCR.
+- **Kesehatan**: vaksin, obat, vitamin, dan pemeriksaan.
+- **Jadwal**: pengingat vaksin dan pemberian obat.
+- **Gudang**: stok pakan dan kebutuhan operasional.
+- **Penjualan (POS)**: transaksi telur dan produk lain, termasuk pemindaian barcode.
+- **Harga telur**: pencatatan harga telur harian.
+- **Hutang piutang**: pemantauan piutang dan hutang usaha.
+- **Karyawan**: data karyawan, absensi, dan tugas.
+- **Jurnal dan laporan**: ringkasan keuangan dan operasional peternakan.
+- **Akun**: profil peternakan, anggota, perangkat, dan pengaturan aplikasi.
+
+## Teknologi
+
+- Flutter dan Dart
+- Android dan iOS
+- GitHub Actions untuk build iOS unsigned
+- Supabase disiapkan sebagai backend, belum live untuk pengguna umum
+
+## Menjalankan Proyek
+
+```bash
+flutter pub get
+flutter run
+```
+
+Build Android:
+
+```bash
+flutter build apk --release
+```
+
+Build iOS membutuhkan macOS dan Xcode. Workflow GitHub Actions pada repo ini membangun IPA unsigned untuk pengujian sideload, bukan untuk App Store atau TestFlight.
