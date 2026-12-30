@@ -1,10 +1,12 @@
 # XeraFarm
 
+[English](README.en.md) | Bahasa Indonesia
+
 Aplikasi manajemen peternakan ayam petelur berbasis Flutter untuk Android dan iOS. XeraFarm membantu mencatat populasi kandang, produksi telur harian, kesehatan ternak, stok gudang, penjualan, hutang piutang, karyawan, dan laporan dalam satu aplikasi.
 
 ## Screenshot Tampilan Menu dan Fungsi
 
-Data pada screenshot adalah data contoh untuk pratinjau tampilan.
+Screenshot asli dari aplikasi (render UI Flutter) dengan data contoh peternakan.
 
 | Beranda dan Menu Utama | Menu Operasional |
 | --- | --- |
@@ -50,3 +52,7 @@ flutter build apk --release
 ```
 
 Build iOS membutuhkan macOS dan Xcode. Workflow GitHub Actions pada repo ini membangun IPA unsigned untuk pengujian sideload, bukan untuk App Store atau TestFlight.
+
+## Lisensi
+
+Lisensi bisnis/komersial dengan kewajiban lapor dan atribusi hak cipta. Lihat [LICENSE](LICENSE). Setiap penggunaan, penyalinan, modifikasi, distribusi, atau penerapan komersial wajib dilaporkan dan disetujui tertulis oleh pemegang hak cipta, dengan atribusi hak cipta tetap dicantumkan.
