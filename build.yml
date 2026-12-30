@@ -1,0 +1,22 @@
+name: XeraFarm Build
+on: [push, workflow_dispatch]
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pulihkan aset biner (base64)
+        run: |
+          find . -name '*.b64' -print0 | while IFS= read -r -d '' f; do base64 -d "$f" > "${f%.b64}"; done
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - name: Kemas IPA unsigned
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -r xerafarm-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: xerafarm-ios-unsigned-ipa, path: xerafarm-unsigned.ipa}
